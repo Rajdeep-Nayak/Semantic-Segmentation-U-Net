@@ -3,6 +3,7 @@
 [![CI](https://github.com/Rajdeep-Nayak/Semantic-Segmentation-U-Net/actions/workflows/ci.yml/badge.svg)](https://github.com/Rajdeep-Nayak/Semantic-Segmentation-U-Net/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-orange)
+[![Live demo](https://img.shields.io/badge/%F0%9F%A4%97%20Live%20demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/rajdeep02n/Self_Driving_Cars)
 
 A U-Net, written from the [original paper](https://arxiv.org/abs/1505.04597), that labels every pixel of a
 dashboard-camera frame as one of 13 classes: road, road line, sidewalk, car, pedestrian, pole, traffic sign,
@@ -10,9 +11,13 @@ building, vegetation and more. Frames come from the CARLA driving simulator
 ([Lyft-Udacity challenge dataset](https://www.kaggle.com/datasets/kumaresanmanickavelu/lyft-udacity-challenge),
 5,000 frames in 5 folders).
 
+**Live website: [try it here](https://huggingface.co/spaces/rajdeep02n/Self_Driving_Cars)** (upload a road photo or video; no sign-up needed).
+
 ![Input, true mask and predicted mask on test frames](docs/baseline_predictions.png)
 
 ## Website: where can the car drive?
+
+**Live:** https://huggingface.co/spaces/rajdeep02n/Self_Driving_Cars
 
 ![Demo: camera on the left, model output on the right](docs/web_demo.gif)
 
@@ -58,6 +63,8 @@ used only to pick the best epoch) and 167 frames from a CARLA drive left out of 
 
 People are the hardest class: they cover 0.3 % of pixels and are often small and far away. The simulator drive
 has almost no people, so its Person score means little.
+
+If the page takes about a minute to open, the free server is waking up from sleep.
 
 Run it yourself: `pip install -r space/requirements.txt && python app.py`, then open http://127.0.0.1:7860.
 To put it online for free, see [Deploy the website](#deploy-the-website).
@@ -155,7 +162,7 @@ notebooks/unet_baseline_2024.ipynb   the original v1 notebook with its outputs
 
 ## Deploy the website
 
-The app runs free on [Hugging Face Spaces](https://huggingface.co/spaces) (2 CPUs, 16 GB RAM).
+The live copy runs at [rajdeep02n/Self_Driving_Cars](https://huggingface.co/spaces/rajdeep02n/Self_Driving_Cars) on Hugging Face Spaces. You can run your own for free:
 
 1. Sign up at huggingface.co, click **New Space**, pick **Gradio** and the free CPU, and create it empty.
 2. Under your Hugging Face **Settings, Access Tokens**, create a token with **Write** access.
