@@ -1,0 +1,35 @@
+name: Deploy website to Hugging Face Spaces
+
+# One-time setup: create a Gradio Space on huggingface.co, create a "write" access token,
+# add it to this repo as the secret HF_TOKEN, and the Space name (user/space) as the variable HF_SPACE.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["app.py", "src/**", "models/**", "assets/**", "docs/how_it_works.md", "space/**"]
+
+jobs:
+  deploy:
+    if: ${{ vars.HF_SPACE != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Upload to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          pip install huggingface_hub
+          mkdir site
+          cp -r app.py src models assets site/
+          mkdir -p site/docs && cp docs/how_it_works.md site/docs/
+          cp space/README.md space/requirements.txt site/
+          python -c "
+          import os
+          from huggingface_hub import HfApi
+          HfApi(token=os.environ['HF_TOKEN']).upload_folder(folder_path='site', repo_id=os.environ['HF_SPACE'],
+              repo_type='space', commit_message='Deploy from GitHub')
+          "

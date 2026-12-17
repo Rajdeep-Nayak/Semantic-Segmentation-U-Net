@@ -16,7 +16,7 @@ jobs:
           cache: pip
       - name: Install
         run: |
-          pip install tensorflow-cpu numpy matplotlib pillow
+          pip install tensorflow-cpu numpy matplotlib pillow opencv-python-headless
           pip install -r requirements-dev.txt
       - name: Lint
         run: ruff check src tests
