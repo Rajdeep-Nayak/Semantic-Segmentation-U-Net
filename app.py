@@ -102,7 +102,7 @@ def examples(folder: str, exts=(".jpg", ".png", ".mp4")):
     return [str(p) for p in sorted((ASSETS / folder).glob("*")) if p.suffix.lower() in exts]
 
 
-with gr.Blocks(title="Where can the car drive? U-Net road segmentation", css=CSS, theme=gr.themes.Soft()) as demo:
+with gr.Blocks(title="Where can the car drive? U-Net road segmentation") as demo:
     gr.Markdown("# Where can the car drive?\n"
                 "A U-Net looks at every pixel of a dashboard-camera frame and marks the road the car can use, "
                 "the ground it must avoid, and the vehicles and people in the way. Runs on a plain CPU.",
@@ -142,4 +142,6 @@ with gr.Blocks(title="Where can the car drive? U-Net road segmentation", css=CSS
 
 if __name__ == "__main__":
     # No server_name here: Gradio reads GRADIO_SERVER_NAME, which Hugging Face Spaces sets to 0.0.0.0.
-    demo.queue(max_size=8).launch()
+    # ssr_mode=False: Spaces turns on server-side rendering by default, and there the page
+    # came up without its scripts and styles (only the footer showed). Plain client rendering works.
+    demo.queue(max_size=8).launch(css=CSS, theme=gr.themes.Soft(), ssr_mode=False)
