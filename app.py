@@ -15,14 +15,17 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
 from carla_seg.drive_infer import DriveSegmenter  # noqa: E402
 
-try:  # Hugging Face ZeroGPU hardware needs @spaces.GPU on the functions that run the model
+try:
+    # A ZeroGPU Space refuses to start unless some function carries @spaces.GPU. The model is
+    # small and runs fine on the Space's CPU, so only this unused stub asks for a GPU. Visitors
+    # then never use up a GPU quota (signed-out visitors get almost none).
     import spaces
 
-    on_gpu = spaces.GPU(duration=120)
-except ImportError:  # laptop or CPU Space: run as is
-
-    def on_gpu(fn):
-        return fn
+    @spaces.GPU(duration=10)
+    def _gpu_stub():
+        return None
+except ImportError:  # laptop or CPU Space
+    pass
 
 MODEL = os.environ.get("DRIVE_MODEL", str(ROOT / "models" / "drive_unet.keras"))
 ASSETS = ROOT / "assets"
@@ -46,7 +49,6 @@ CSS = """
 """
 
 
-@on_gpu
 def run_image(image):
     if image is None:
         raise gr.Error("Upload a photo first.")
@@ -59,7 +61,6 @@ def run_image(image):
     return out, summary
 
 
-@on_gpu
 def run_video(path, progress=gr.Progress()):  # noqa: B008 (Gradio injects progress this way)
     if not path:
         raise gr.Error("Upload a video first.")
