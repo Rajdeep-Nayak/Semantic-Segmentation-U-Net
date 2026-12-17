@@ -12,7 +12,57 @@ building, vegetation and more. Frames come from the CARLA driving simulator
 
 ![Input, true mask and predicted mask on test frames](docs/baseline_predictions.png)
 
-## Results
+## Website: where can the car drive?
+
+![Demo: camera on the left, model output on the right](docs/web_demo.gif)
+
+A web app built on this project. Upload a **photo or a video** from a car's front camera and it returns it
+coloured by what the car can do:
+
+| Colour | Meaning |
+|---|---|
+| Green | Drivable road: the car can go here |
+| Orange | Off-road ground (sidewalk, grass): do not drive |
+| Red | Vehicle |
+| Magenta | Person |
+
+A banner on every frame says **CLEAR**, **CAUTION** or **STOP**, based on what is inside the white outline in
+front of the car. The site also has a demo drive, a results page and a "how it works" page.
+
+| Try a photo | Try a video |
+|---|---|
+| ![Photo tab](docs/web_photo.png) | ![Video tab](docs/web_video.png) |
+
+**The model behind the site** is a faster U-Net: a MobileNetV2 encoder pre-trained on ImageNet with a U-Net
+decoder (2.9 M parameters, about 18 frames per second on a 4-core CPU, in batches). It was trained on 7,000 real dashcam
+photos ([BDD100K](https://huggingface.co/datasets/dronefreak/BDD100K-Semantic-Segmentation)) plus 1,700
+frames from 4 drives in the CARLA simulator
+([dataset](https://huggingface.co/datasets/nightmare-nectarine/segmentation-carla-driving)), so it works on
+real roads too, not only in the simulator.
+
+**Results of the web model** on images it never trained on: 600 real BDD100K validation photos (another 400 were
+used only to pick the best epoch) and 167 frames from a CARLA drive left out of training.
+
+| | Real photos | Simulator |
+|---|---|---|
+| Pixel accuracy | 96.1% | 98.3% |
+| **Mean IoU** | **0.74** | **0.77** |
+
+| Class | IoU, real | IoU, simulator |
+|---|---|---|
+| Background | 0.96 | 0.98 |
+| Drivable road | 0.93 | 0.98 |
+| Off-road | 0.54 | 0.93 |
+| Vehicle | 0.87 | 0.88 |
+| Person | 0.38 | 0.07 |
+
+People are the hardest class: they cover 0.3 % of pixels and are often small and far away. The simulator drive
+has almost no people, so its Person score means little.
+
+Run it yourself: `pip install -r space/requirements.txt && python app.py`, then open http://127.0.0.1:7860.
+To put it online for free, see [Deploy the website](#deploy-the-website).
+
+## Original U-Net (from-scratch, Lyft-Udacity data)
 
 **v1 (2024 notebook, `dataA` only, 1,000 frames):**
 
@@ -91,11 +141,37 @@ src/carla_seg/
   train.py      training CLI (best checkpoint by validation mean IoU)
   evaluate.py   test-set report and prediction picture
   predict.py    overlay for one image
-tests/          metrics by hand, split has no leakage, model shapes, loss goes down
+  drive_model.py   fast U-Net (MobileNetV2 encoder) for the website, 5 driving classes
+  train_drive.py   trains it on real dashcam photos + simulator frames
+  drive_infer.py   photo and video inference, colours, CLEAR / CAUTION / STOP banner
+app.py          the website (Gradio)
+models/         trained web model and its test metrics
+assets/         demo video, example photos and clip, result pictures
+scripts/        data preparation and demo asset generation
+space/          Hugging Face Space config
+tests/          metrics by hand, split has no leakage, model shapes, loss goes down, banner logic
 notebooks/unet_baseline_2024.ipynb   the original v1 notebook with its outputs
 ```
+
+## Deploy the website
+
+The app runs free on [Hugging Face Spaces](https://huggingface.co/spaces) (2 CPUs, 16 GB RAM).
+
+1. Sign up at huggingface.co, click **New Space**, pick **Gradio** and the free CPU, and create it empty.
+2. Under your Hugging Face **Settings, Access Tokens**, create a token with **Write** access.
+3. In this GitHub repo: **Settings, Secrets and variables, Actions**. Add the secret `HF_TOKEN` (the token)
+   and the variable `HF_SPACE` (for example `your-username/where-can-the-car-drive`).
+4. **Actions, Deploy website to Hugging Face Spaces, Run workflow.** After that, every push to `main` that
+   changes the app redeploys it.
+
+Retrain the web model: `python scripts/prepare_drive_data.py --bdd ... --carla ...`, then
+`python -m carla_seg.train_drive`, then `python scripts/make_demo_assets.py` to rebuild the demo video and
+result pictures.
 
 ## References
 
 - O. Ronneberger, P. Fischer, T. Brox. [U-Net: Convolutional Networks for Biomedical Image Segmentation](https://arxiv.org/abs/1505.04597), 2015.
 - [Lyft-Udacity challenge dataset](https://www.kaggle.com/datasets/kumaresanmanickavelu/lyft-udacity-challenge) (CARLA simulator).
+- M. Sandler et al. [MobileNetV2: Inverted Residuals and Linear Bottlenecks](https://arxiv.org/abs/1801.04381), 2018.
+- F. Yu et al. [BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning](https://doi.org/10.1109/CVPR42600.2020.00271), CVPR 2020. Images used under the BDD100K data license (non-commercial, educational use).
+- [CARLA driving episodes with segmentation](https://huggingface.co/datasets/nightmare-nectarine/segmentation-carla-driving) (MIT license).

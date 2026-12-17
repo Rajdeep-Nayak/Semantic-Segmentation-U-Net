@@ -1,0 +1,132 @@
+[
+ {
+  "epoch": 1,
+  "loss": 0.652586530714749,
+  "val_real_miou": 0.5678998606513502,
+  "val_sim_miou": 0.7236913198635389,
+  "val_real_iou": {
+   "Background": 0.9328,
+   "Drivable road": 0.8621,
+   "Off-road": 0.3269,
+   "Vehicle": 0.7178,
+   "Person": 0.0
+  }
+ },
+ {
+  "epoch": 2,
+  "loss": 0.3913766595131573,
+  "val_real_miou": 0.5496361325565207,
+  "val_sim_miou": 0.7152259372510834,
+  "val_real_iou": {
+   "Background": 0.9226,
+   "Drivable road": 0.8184,
+   "Off-road": 0.367,
+   "Vehicle": 0.6403,
+   "Person": 0.0
+  }
+ },
+ {
+  "epoch": 3,
+  "loss": 0.37017849286928534,
+  "val_real_miou": 0.5864601456636438,
+  "val_sim_miou": 0.7227563813301945,
+  "val_real_iou": {
+   "Background": 0.9423,
+   "Drivable road": 0.8699,
+   "Off-road": 0.3659,
+   "Vehicle": 0.7542,
+   "Person": 0.0
+  }
+ },
+ {
+  "epoch": 4,
+  "loss": 0.35248692676345295,
+  "val_real_miou": 0.6109389609645944,
+  "val_sim_miou": 0.7445562926270325,
+  "val_real_iou": {
+   "Background": 0.934,
+   "Drivable road": 0.8773,
+   "Off-road": 0.4228,
+   "Vehicle": 0.7649,
+   "Person": 0.0557
+  }
+ },
+ {
+  "epoch": 5,
+  "loss": 0.3158981400058869,
+  "val_real_miou": 0.624258186665741,
+  "val_sim_miou": 0.7216228589070999,
+  "val_real_iou": {
+   "Background": 0.9483,
+   "Drivable road": 0.8833,
+   "Off-road": 0.3103,
+   "Vehicle": 0.7972,
+   "Person": 0.1822
+  }
+ },
+ {
+  "epoch": 6,
+  "loss": 0.28721541596606454,
+  "val_real_miou": 0.690588051000109,
+  "val_sim_miou": 0.7708130595465619,
+  "val_real_iou": {
+   "Background": 0.949,
+   "Drivable road": 0.8986,
+   "Off-road": 0.4989,
+   "Vehicle": 0.8102,
+   "Person": 0.2963
+  }
+ },
+ {
+  "epoch": 7,
+  "loss": 0.2720944024821654,
+  "val_real_miou": 0.6921543628086451,
+  "val_sim_miou": 0.7746809080771844,
+  "val_real_iou": {
+   "Background": 0.951,
+   "Drivable road": 0.9015,
+   "Off-road": 0.5116,
+   "Vehicle": 0.8224,
+   "Person": 0.2743
+  }
+ },
+ {
+  "epoch": 8,
+  "loss": 0.26114991920835834,
+  "val_real_miou": 0.7122963829890023,
+  "val_sim_miou": 0.7752675747030737,
+  "val_real_iou": {
+   "Background": 0.9545,
+   "Drivable road": 0.9058,
+   "Off-road": 0.5242,
+   "Vehicle": 0.8348,
+   "Person": 0.3421
+  }
+ },
+ {
+  "epoch": 9,
+  "loss": 0.24815536063303922,
+  "val_real_miou": 0.7184409523273931,
+  "val_sim_miou": 0.7545812997306132,
+  "val_real_iou": {
+   "Background": 0.9565,
+   "Drivable road": 0.908,
+   "Off-road": 0.5204,
+   "Vehicle": 0.8404,
+   "Person": 0.3669
+  }
+ },
+ {
+  "epoch": 10,
+  "loss": 0.24503867527380346,
+  "val_real_miou": 0.7250964874145509,
+  "val_sim_miou": 0.7667052722455071,
+  "val_real_iou": {
+   "Background": 0.9567,
+   "Drivable road": 0.9103,
+   "Off-road": 0.5364,
+   "Vehicle": 0.8444,
+   "Person": 0.3776
+  }
+ }
+]
