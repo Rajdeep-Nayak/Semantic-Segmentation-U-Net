@@ -130,4 +130,5 @@ with gr.Blocks(title="Where can the car drive? U-Net road segmentation", css=CSS
         gr.Markdown((ROOT / "docs" / "how_it_works.md").read_text())
 
 if __name__ == "__main__":
-    demo.queue(max_size=8).launch(server_name=os.environ.get("HOST", "127.0.0.1"))
+    # No server_name here: Gradio reads GRADIO_SERVER_NAME, which Hugging Face Spaces sets to 0.0.0.0.
+    demo.queue(max_size=8).launch()
