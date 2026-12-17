@@ -15,6 +15,15 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
 from carla_seg.drive_infer import DriveSegmenter  # noqa: E402
 
+try:  # Hugging Face ZeroGPU hardware needs @spaces.GPU on the functions that run the model
+    import spaces
+
+    on_gpu = spaces.GPU(duration=120)
+except ImportError:  # laptop or CPU Space: run as is
+
+    def on_gpu(fn):
+        return fn
+
 MODEL = os.environ.get("DRIVE_MODEL", str(ROOT / "models" / "drive_unet.keras"))
 ASSETS = ROOT / "assets"
 seg = DriveSegmenter(MODEL)
@@ -37,6 +46,7 @@ CSS = """
 """
 
 
+@on_gpu
 def run_image(image):
     if image is None:
         raise gr.Error("Upload a photo first.")
@@ -49,6 +59,7 @@ def run_image(image):
     return out, summary
 
 
+@on_gpu
 def run_video(path, progress=gr.Progress()):  # noqa: B008 (Gradio injects progress this way)
     if not path:
         raise gr.Error("Upload a video first.")
